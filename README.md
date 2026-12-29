@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WerkKalk – Angebots- & Stückkosten-Kalkulator
 
-## Getting Started
+Produktionsreife Next.js-Web-App (App Router, TypeScript, Tailwind CSS) für Solo-Selbstständige, Handwerk, Einzelfertiger und kleine Werkstätten – **100 % client-seitig mit 0 € laufenden Infrastrukturkosten**.
 
-First, run the development server:
+## Kernfunktionen
+
+- **Stückkosten- & Kalkulations-Engine in Echtzeit**:
+  - Materialkosten mit dynamischer Positionsliste inkl. Verschnitt (%)
+  - Arbeitszeit (Minuten/Stunden) × Stundensatz + einmalige Rüstzeit (automatisch auf Stückzahl umgelegt)
+  - Maschinen- & Energiekosten (Laufzeit × Maschinenstundensatz)
+  - Zusatzkosten (Verpackung, Versand, Fremdleistungen) wahlweise pro Stück oder einmalig pro Auftrag
+  - Zielmarge (%) oder Wunsch-Verkaufspreis (Netto) mit Rückrechnung der echten Marge
+  - Steuerregelung: `19 % MwSt.`, `7 % MwSt.` oder `Kleinunternehmer (§ 19 UStG)`
+  - Interaktive Staffelpreis-Vorschau (`1`, `5`, `10`, `25` Stück)
+- **Live-Ergebnis-Cockpit**:
+  - Selbstkosten/Stk., Netto-VK/Stk., Gesamt Netto & Brutto, absoluter Gewinn (€), echte Marge (%)
+  - Gestapelter Kostenbalken (Material / Arbeit / Maschine / Zusatzkosten / Gewinn)
+  - Warnbanner bei Marge `< 15 %` oder Kalkulation unter Selbstkosten
+- **100 % client-seitiger DIN-A4 PDF-Angebots-Export (`jsPDF`)**:
+  - DIN-5008-orientierter Briefkopf, Kundendaten, Positionstabelle, MwSt.-/§ 19-UStG-Summenblock & Fußzeile
+  - Dauerhafte lokale Speicherung eigener Firmendaten in `localStorage`
+- **Vorlagen & Free-vs.-Pro-Struktur (vorbereitet für M-06)**:
+  - Speichern, Laden, Duplizieren & Löschen in `localStorage` inkl. 2 realistischer Praxis-Beispiele
+  - Free (bis 3 Vorlagen, PDF mit dezenter Fußzeile) vs. Pro (12 €/Monat oder 39 € Einmal-Pass: Firmenlogo im PDF, unbegrenzte Vorlagen, CSV-Export, PDF ohne Hinweiszeile)
+- **Rechtstexte-Routen**: `/impressum`, `/datenschutz`, `/agb`
+
+## Lokale Entwicklung & Tests
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm test        # Vitest Unit-Tests für Kalkulation, Staffelpreise, § 19 UStG & PDF/CSV
+npm run lint    # ESLint Prüfung
+npm run build   # Produktions-Build (Vercel-kompatibel)
+npm run dev     # Lokaler Entwicklungsserver
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment auf Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Das Repository kann direkt ohne weitere Umgebungsvariablen in Vercel importiert werden (`Framework Preset: Next.js`, Build-Command `npm run build`).
