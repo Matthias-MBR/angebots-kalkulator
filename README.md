@@ -1,6 +1,8 @@
-# WerkKalk – Angebots- & Stückkosten-Kalkulator
+# TARILOX Kalk – Angebots- & Stückkosten-Kalkulator
 
-Produktionsreife Next.js-Web-App (App Router, TypeScript, Tailwind CSS) für Solo-Selbstständige, Handwerk, Einzelfertiger und kleine Werkstätten – **100 % client-seitig mit 0 € laufenden Infrastrukturkosten**.
+*TARILOX · Klare Zahlen. Schnelle Entscheidungen.*
+
+Produktionsreife Next.js-Web-App (App Router, TypeScript, Tailwind CSS) als Teil der **TARILOX-Suite** für Solo-Selbstständige, Handwerk, Einzelfertiger und kleine Werkstätten – **100 % client-seitig mit 0 € laufenden Infrastrukturkosten**.
 
 ## Kernfunktionen
 
@@ -17,18 +19,19 @@ Produktionsreife Next.js-Web-App (App Router, TypeScript, Tailwind CSS) für Sol
   - Gestapelter Kostenbalken (Material / Arbeit / Maschine / Zusatzkosten / Gewinn)
   - Warnbanner bei Marge `< 15 %` oder Kalkulation unter Selbstkosten
 - **100 % client-seitiger DIN-A4 PDF-Angebots-Export (`jsPDF`)**:
-  - DIN-5008-orientierter Briefkopf, Kundendaten, Positionstabelle, MwSt.-/§ 19-UStG-Summenblock & Fußzeile
+  - DIN-5008-orientierter Briefkopf, Kundendaten, Positionstabelle, MwSt.-/§ 19-UStG-Summenblock & Fußzeile (`Erstellt mit TARILOX Kalk` im Free-Tarif)
   - Dauerhafte lokale Speicherung eigener Firmendaten in `localStorage`
-- **Vorlagen & Free-vs.-Pro-Struktur (vorbereitet für M-06)**:
+- **Vorlagen & Free-vs.-Pro-Struktur**:
   - Speichern, Laden, Duplizieren & Löschen in `localStorage` inkl. 2 realistischer Praxis-Beispiele
-  - Free (bis 3 Vorlagen, PDF mit dezenter Fußzeile) vs. Pro (12 €/Monat oder 39 € Einmal-Pass: Firmenlogo im PDF, unbegrenzte Vorlagen, CSV-Export, PDF ohne Hinweiszeile)
+  - **Free** (bis 3 Vorlagen, PDF mit dezenter Fußzeile) vs. **TARILOX Kalk Pro – 12 €/Monat** oder **TARILOX Kalk Einmal-Pass – 39 €** (eigenes Firmenlogo im PDF, unbegrenzte Vorlagen, CSV-Export `TARILOX-Kalk_*.csv`, PDF ohne Hinweiszeile; Zahlungsabwicklung vorbereitet über Lemon Squeezy als Merchant of Record)
+- **Feedback-Brücke zu n8n**: Integriertes Modal „Feedback / Fehler melden“ im Footer mit Timeout-Fallback.
 - **Rechtstexte-Routen**: `/impressum`, `/datenschutz`, `/agb`
 
 ## Lokale Entwicklung & Tests
 
 ```bash
 npm install
-npm test        # Vitest Unit-Tests für Kalkulation, Staffelpreise, § 19 UStG & PDF/CSV
+npm test        # Vitest Unit-Tests für Kalkulation, Staffelpreise, § 19 UStG, PDF, CSV & Feedback
 npm run lint    # ESLint Prüfung
 npm run build   # Produktions-Build (Vercel-kompatibel)
 npm run dev     # Lokaler Entwicklungsserver

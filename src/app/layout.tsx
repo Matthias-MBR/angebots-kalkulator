@@ -4,9 +4,9 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Angebots- & Stückkosten-Kalkulator | Präzise Preisbildung & DIN-A4-PDF",
+  title: "TARILOX Kalk | Angebots- & Stückkosten-Kalkulator mit DIN-A4-PDF",
   description:
-    "Kostenloser Stückkosten- und Angebots-Kalkulator für Solo-Selbstständige, Handwerk, Einzelfertiger und kleine Werkstätten. 100 % lokal im Browser, mit Staffelpreisen, § 19 UStG und sofortigem DIN-A4-PDF-Export.",
+    "TARILOX Kalk – Angebots- & Stückkosten-Kalkulator für Solo-Selbstständige, Handwerk, Einzelfertiger und kleine Werkstätten. TARILOX · Klare Zahlen. Schnelle Entscheidungen. 100 % lokal im Browser mit Staffelpreisen, § 19 UStG und DIN-A4-PDF-Export.",
 };
 
 export default function RootLayout({

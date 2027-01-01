@@ -243,12 +243,10 @@ export function OfferPdfPanel({
                 "Bankverbindung in der Fußzeile"}
             </span>
             {!isPro ? (
-              <span className="italic">
-                Erstellt mit Angebots- &amp; Stückkosten-Kalkulator (Free)
-              </span>
+              <span className="italic">Erstellt mit TARILOX Kalk</span>
             ) : (
               <span className="font-medium text-emerald-700">
-                Pro-PDF ohne Hinweiszeile
+                TARILOX Kalk Pro – ohne Hinweiszeile
               </span>
             )}
           </div>

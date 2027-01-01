@@ -228,17 +228,16 @@ export function CalculatorApp() {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-700">
-                Für Solo-Selbstständige, Handwerk, Einzelfertiger &amp; kleine
-                Werkstätten
+                TARILOX · Klare Zahlen. Schnelle Entscheidungen.
               </p>
               <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Angebots- &amp; Stückkosten-Kalkulator
+                TARILOX Kalk – Angebots- &amp; Stückkosten-Kalkulator
               </h1>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-                Berechnen Sie Material, Verschnitt, Arbeits- und Rüstzeit sowie
-                Maschinenkosten in Echtzeit – und erstellen Sie mit einem Klick
-                ein druckfertiges DIN-A4-Angebot als PDF. Sofort nutzbar, ohne
-                Registrierung.
+                Für Solo-Selbstständige, Handwerk, Einzelfertiger &amp; kleine
+                Werkstätten: Berechnen Sie Material, Verschnitt, Arbeits- und
+                Rüstzeit sowie Maschinenkosten in Echtzeit – und erstellen Sie
+                mit einem Klick ein druckfertiges DIN-A4-Angebot als PDF.
               </p>
             </div>
 

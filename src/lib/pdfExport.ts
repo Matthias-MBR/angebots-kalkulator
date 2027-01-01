@@ -13,6 +13,8 @@ import {
   formatInteger,
 } from "./format";
 
+export const FREE_PDF_FOOTER_TEXT = "Erstellt mit TARILOX Kalk";
+
 export interface OfferPdfPayload {
   calculation: CalculationInput;
   result: CalculationResult;
@@ -477,12 +479,9 @@ export function buildOfferPdfDocument(payload: OfferPdfPayload): jsPDF {
     doc.setFont("helvetica", "italic");
     doc.setFontSize(7);
     doc.setTextColor(148, 163, 184);
-    doc.text(
-      "Erstellt mit Angebots- & Stückkosten-Kalkulator (Free)",
-      rightX,
-      pageHeight - 5.5,
-      { align: "right" }
-    );
+    doc.text(FREE_PDF_FOOTER_TEXT, rightX, pageHeight - 5.5, {
+      align: "right",
+    });
   }
 
   return doc;

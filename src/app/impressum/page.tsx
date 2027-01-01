@@ -5,8 +5,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Impressum | WerkKalk – Angebots- & Stückkosten-Kalkulator",
-  description: "Gesetzliche Anbieterkennzeichnung gemäß § 5 DDG.",
+  title: "Impressum | TARILOX Kalk – Angebots- & Stückkosten-Kalkulator",
+  description:
+    "Gesetzliche Anbieterkennzeichnung gemäß § 5 DDG für TARILOX Kalk (Matthias Brößler – RELSSEORB).",
 };
 
 export default function ImpressumPage() {
@@ -19,7 +20,7 @@ export default function ImpressumPage() {
           className="mb-6 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Zurück zum Kalkulator</span>
+          <span>Zurück zu TARILOX Kalk</span>
         </Link>
 
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
@@ -29,11 +30,6 @@ export default function ImpressumPage() {
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
             Impressum
           </h1>
-          <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
-            Hinweis: Bitte ersetzen Sie die in eckigen Klammern markierten
-            Platzhalter vor dem produktiven Go-Live durch Ihre vollständigen
-            Unternehmensangaben.
-          </p>
 
           <div className="mt-6 space-y-6 text-sm leading-relaxed text-slate-700">
             <section>
@@ -41,13 +37,11 @@ export default function ImpressumPage() {
                 Angaben gemäß § 5 DDG
               </h2>
               <p className="mt-2">
-                [Vor- und Nachname / Firmenname]
+                Matthias Brößler – RELSSEORB (Marke: TARILOX)
                 <br />
-                [Rechtsform, z. B. Einzelunternehmen / UG / GmbH]
+                St.-Michael-Str. 3
                 <br />
-                [Straße und Hausnummer]
-                <br />
-                [PLZ und Ort]
+                84562 Mettenheim
                 <br />
                 Deutschland
               </p>
@@ -56,24 +50,27 @@ export default function ImpressumPage() {
             <section>
               <h2 className="text-base font-bold text-slate-900">Kontakt</h2>
               <p className="mt-2">
-                Telefon: [+49 (0) XXX XXXXXXX]
+                E-Mail:{" "}
+                <a
+                  href="mailto:tarilox@relsseorb.de"
+                  className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900"
+                >
+                  tarilox@relsseorb.de
+                </a>
                 <br />
-                E-Mail: [kontakt@ihre-domain.de]
-                <br />
-                Website: [https://ihre-domain.de]
+                Elektronisches Support- &amp; Feedback-Formular: über den
+                Button „Feedback / Fehler melden“ im Footer dieser Website.
               </p>
             </section>
 
             <section>
               <h2 className="text-base font-bold text-slate-900">
-                Umsatzsteuer-Identifikationsnummer
+                Steuerlicher Hinweis (Kleinunternehmerregelung)
               </h2>
               <p className="mt-2">
-                Umsatzsteuer-Identifikationsnummer gemäß § 27 a
-                Umsatzsteuergesetz:
-                <br />
-                [DE XXXXXXXXX] (oder Hinweis auf Kleinunternehmerregelung gemäß
-                § 19 UStG, falls zutreffend)
+                Als Kleinunternehmer im Sinne von § 19 Abs. 1 UStG wird keine
+                Umsatzsteuer berechnet und daher keine
+                Umsatzsteuer-Identifikationsnummer ausgewiesen.
               </p>
             </section>
 
@@ -82,9 +79,13 @@ export default function ImpressumPage() {
                 Redaktionell verantwortlich gemäß § 18 Abs. 2 MStV
               </h2>
               <p className="mt-2">
-                [Vor- und Nachname]
+                Matthias Brößler
                 <br />
-                [Anschrift wie oben]
+                St.-Michael-Str. 3
+                <br />
+                84562 Mettenheim
+                <br />
+                Deutschland
               </p>
             </section>
 
@@ -95,8 +96,9 @@ export default function ImpressumPage() {
               <p className="mt-2">
                 Wir sind nicht bereit oder verpflichtet, an
                 Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
-                teilzunehmen. Das Angebot richtet sich vorwiegend an Unternehmer
-                im Sinne des § 14 BGB.
+                teilzunehmen. TARILOX Kalk richtet sich vorwiegend an
+                Unternehmer, Selbstständige und Gewerbebetreibende im Sinne des
+                § 14 BGB.
               </p>
             </section>
           </div>

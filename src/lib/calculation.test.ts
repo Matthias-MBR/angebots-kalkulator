@@ -5,9 +5,15 @@ import {
   getTaxRate,
   toHours,
 } from "./calculation";
-import { buildCalculationCsv } from "./csvExport";
+import { buildCalculationCsv, buildCalculationCsvFilename } from "./csvExport";
+import {
+  buildFallbackMailtoUrl,
+  buildFeedbackPayload,
+  FEEDBACK_WEBHOOK_URL,
+  submitFeedback,
+} from "./feedback";
 import { formatCurrency, formatPercent, parseLocalizedNumber } from "./format";
-import { buildOfferPdfDocument } from "./pdfExport";
+import { buildOfferPdfDocument, FREE_PDF_FOOTER_TEXT } from "./pdfExport";
 import {
   createDefaultOfferMetadata,
   DEFAULT_COMPANY_PROFILE,
@@ -239,7 +245,7 @@ describe("calculation engine", () => {
     expect(parseLocalizedNumber("12,75")).toBeCloseTo(12.75, 5);
   });
 
-  it("generates valid CSV and PDF output client-side without errors", () => {
+  it("generates valid CSV and PDF output client-side with TARILOX Kalk branding", () => {
     const input = EXAMPLE_TEMPLATE_3D_PRINT.input;
     const result = calculateUnitCosts(input);
 
@@ -247,6 +253,11 @@ describe("calculation engine", () => {
     expect(csv.startsWith("\uFEFF")).toBe(true);
     expect(csv).toContain("Selbstkosten");
     expect(csv).toContain("Verkaufspreis Netto");
+    expect(buildCalculationCsvFilename("Gehäuse PETG-CF")).toBe(
+      "TARILOX-Kalk_gehause-petg-cf.csv"
+    );
+
+    expect(FREE_PDF_FOOTER_TEXT).toBe("Erstellt mit TARILOX Kalk");
 
     const pdf = buildOfferPdfDocument({
       calculation: input,
@@ -258,5 +269,69 @@ describe("calculation engine", () => {
     });
     const arrayBuffer = pdf.output("arraybuffer");
     expect(arrayBuffer.byteLength).toBeGreaterThan(1500);
+  });
+
+  it("builds and posts feedback to the n8n webhook and handles timeouts cleanly", async () => {
+    expect(FEEDBACK_WEBHOOK_URL).toBe(
+      "https://relsseorb.app.n8n.cloud/webhook/werkkalk-feedback"
+    );
+
+    const payload = buildFeedbackPayload(
+      {
+        category: "Feature-Wunsch",
+        message: "Bitte Rabattfeld ergänzen",
+        email: "kunde@werkstatt.de",
+        pageUrl: "https://kalk.tarilox.de/",
+      },
+      "2027-01-01T12:00:00.000Z"
+    );
+    expect(payload).toEqual({
+      product: "TARILOX Kalk",
+      category: "Feature-Wunsch",
+      message: "Bitte Rabattfeld ergänzen",
+      email: "kunde@werkstatt.de",
+      pageUrl: "https://kalk.tarilox.de/",
+      submittedAt: "2027-01-01T12:00:00.000Z",
+    });
+
+    const mailto = buildFallbackMailtoUrl({
+      category: "Bug",
+      message: "Testmeldung",
+      email: "",
+    });
+    expect(mailto).toContain("mailto:tarilox@relsseorb.de");
+    expect(mailto).toContain("TARILOX%20Kalk");
+
+    let calledUrl = "";
+    let calledMethod = "";
+    const okResult = await submitFeedback(
+      { category: "Frage", message: "Wie funktioniert § 19 UStG?" },
+      {
+        fetchImpl: async (url, init) => {
+          calledUrl = String(url);
+          calledMethod = init?.method ?? "";
+          return new Response("ok", { status: 200 });
+        },
+      }
+    );
+    expect(okResult).toEqual({ ok: true });
+    expect(calledUrl).toBe(FEEDBACK_WEBHOOK_URL);
+    expect(calledMethod).toBe("POST");
+
+    const timeoutResult = await submitFeedback(
+      { category: "Bug", message: "Timeout Test" },
+      {
+        timeoutMs: 15,
+        fetchImpl: (_url, init) =>
+          new Promise((_resolve, reject) => {
+            init?.signal?.addEventListener("abort", () => {
+              const err = new Error("Aborted");
+              err.name = "AbortError";
+              reject(err);
+            });
+          }),
+      }
+    );
+    expect(timeoutResult).toEqual({ ok: false, reason: "timeout" });
   });
 });

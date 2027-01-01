@@ -24,10 +24,10 @@ export function SiteHeader({
           </span>
           <div className="min-w-0 leading-tight">
             <span className="block truncate text-sm font-bold tracking-tight text-slate-900 sm:text-[15px]">
-              WerkKalk
+              TARILOX Kalk
             </span>
             <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
-              Angebots- &amp; Stückkosten-Kalkulator
+              TARILOX · Klare Zahlen. Schnelle Entscheidungen.
             </span>
           </div>
         </Link>

@@ -55,7 +55,7 @@ export function UpgradeModal({
 
   const handlePlaceholderCheckout = (planLabel: string) => {
     setCheckoutNotice(
-      `Checkout für „${planLabel}“ (Lemon Squeezy / Paddle) wird im nächsten Release (M-06) freigeschaltet. Sie können alle Pro-Funktionen unten bereits lokal als Vorschau testen.`
+      `Checkout für „${planLabel}“ über Lemon Squeezy (Merchant of Record) wird in Kürze freigeschaltet. Sie können alle Pro-Funktionen unten bereits lokal als Vorschau testen.`
     );
   };
 
@@ -82,11 +82,11 @@ export function UpgradeModal({
                 id="upgrade-modal-title"
                 className="text-lg font-bold text-slate-900"
               >
-                WerkKalk Pro – Professionelle Angebote ohne Limits
+                TARILOX Kalk Pro – Professionelle Angebote ohne Limits
               </h2>
               <p className="text-xs text-slate-500">
-                Für Werkstätten, Handwerker und Einzelfertiger, die regelmäßig
-                Angebote schreiben
+                Teil der TARILOX-Suite · Für Werkstätten, Handwerk und
+                Einzelfertiger
               </p>
             </div>
           </div>
@@ -110,12 +110,12 @@ export function UpgradeModal({
                 Flexibel
               </p>
               <h3 className="mt-1 text-base font-bold text-slate-900">
-                Pro Monats-Abo
+                TARILOX Kalk Pro – 12 €/Monat
               </h3>
               <p className="mt-2 font-mono text-2xl font-bold text-slate-900 tabular-nums">
                 12 €{" "}
                 <span className="font-sans text-xs font-normal text-slate-500">
-                  / Monat (zzgl. ggf. MwSt.)
+                  / Monat (gem. § 19 UStG)
                 </span>
               </p>
               <p className="mt-1 text-xs text-slate-600">
@@ -125,7 +125,9 @@ export function UpgradeModal({
             <button
               id="btn-checkout-monthly"
               type="button"
-              onClick={() => handlePlaceholderCheckout("Pro Monats-Abo (12 €/Monat)")}
+              onClick={() =>
+                handlePlaceholderCheckout("TARILOX Kalk Pro – 12 €/Monat")
+              }
               className="mt-4 inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-slate-100 cursor-pointer"
             >
               <span>Monats-Abo wählen</span>
@@ -143,12 +145,12 @@ export function UpgradeModal({
                 Einmalzahlung
               </p>
               <h3 className="mt-1 text-base font-bold text-slate-900">
-                Pro Einmal-Pass
+                TARILOX Kalk Einmal-Pass – 39 €
               </h3>
               <p className="mt-2 font-mono text-2xl font-bold text-slate-900 tabular-nums">
                 39 €{" "}
                 <span className="font-sans text-xs font-normal text-slate-500">
-                  einmalig
+                  einmalig (gem. § 19 UStG)
                 </span>
               </p>
               <p className="mt-1 text-xs text-slate-600">
@@ -158,7 +160,9 @@ export function UpgradeModal({
             <button
               id="btn-checkout-onetime"
               type="button"
-              onClick={() => handlePlaceholderCheckout("Pro Einmal-Pass (39 €)")}
+              onClick={() =>
+                handlePlaceholderCheckout("TARILOX Kalk Einmal-Pass – 39 €")
+              }
               className="mt-4 inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-blue-800 cursor-pointer"
             >
               <span>Einmal-Pass sichern</span>
@@ -207,11 +211,11 @@ export function UpgradeModal({
           </table>
         </div>
 
-        {/* Footer with Lemon Squeezy / Paddle Note + Local Preview Switch */}
+        {/* Footer with Lemon Squeezy Note + Local Preview Switch */}
         <div className="mt-5 flex flex-col justify-between gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center">
           <p className="text-[11px] text-slate-500">
-            Sichere Abwicklung über Lemon Squeezy / Paddle vorbereitet (M-06).
-            Keine Kreditkarte für die Free-Version nötig.
+            Sichere Zahlungsabwicklung über Lemon Squeezy (Merchant of Record)
+            vorbereitet. Keine Kreditkarte für die Free-Version nötig.
           </p>
 
           <button

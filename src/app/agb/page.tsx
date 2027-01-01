@@ -5,9 +5,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "AGB | WerkKalk – Angebots- & Stückkosten-Kalkulator",
+  title: "AGB | TARILOX Kalk – Angebots- & Stückkosten-Kalkulator",
   description:
-    "Allgemeine Geschäftsbedingungen für die Nutzung des Angebots- & Stückkosten-Kalkulators.",
+    "Allgemeine Geschäftsbedingungen für die Nutzung von TARILOX Kalk (Matthias Brößler – RELSSEORB).",
 };
 
 export default function AgbPage() {
@@ -20,7 +20,7 @@ export default function AgbPage() {
           className="mb-6 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Zurück zum Kalkulator</span>
+          <span>Zurück zu TARILOX Kalk</span>
         </Link>
 
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
@@ -30,11 +30,6 @@ export default function AgbPage() {
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
             Allgemeine Geschäftsbedingungen (AGB)
           </h1>
-          <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
-            Hinweis: Strukturierte Platzhalter-AGB für B2B-Web-Tools. Bitte vor
-            Aktivierung kostenpflichtiger Tarife (M-06) durch eigene
-            Vertragsdaten ergänzen und juristisch prüfen lassen.
-          </p>
 
           <div className="mt-6 space-y-6 text-sm leading-relaxed text-slate-700">
             <section>
@@ -43,27 +38,43 @@ export default function AgbPage() {
               </h2>
               <p className="mt-2">
                 Diese Allgemeinen Geschäftsbedingungen gelten für die Nutzung
-                der Web-Anwendung „WerkKalk – Angebots- &amp;
-                Stückkosten-Kalkulator“ bereitgestellt von [Firmenname /
-                Betreiber, Anschrift]. Das Angebot richtet sich primär an
-                Unternehmer, Selbstständige, Handwerksbetriebe und Werkstätten
-                im Sinne des § 14 BGB.
+                der Web-Anwendung <strong>TARILOX Kalk</strong> (Teil der
+                TARILOX-Suite), bereitgestellt von Matthias Brößler – RELSSEORB
+                (Marke: TARILOX), St.-Michael-Str. 3, 84562 Mettenheim,
+                Deutschland, E-Mail:{" "}
+                <a
+                  href="mailto:tarilox@relsseorb.de"
+                  className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900"
+                >
+                  tarilox@relsseorb.de
+                </a>
+                . Das Angebot richtet sich vorwiegend an Unternehmer,
+                Solo-Selbstständige, Handwerksbetriebe und Werkstätten im Sinne
+                des § 14 BGB.
               </p>
             </section>
 
             <section>
               <h2 className="text-base font-bold text-slate-900">
-                § 2 Leistungsumfang (Free &amp; Pro)
+                § 2 Leistungsumfang (Free &amp; Pro) und Abrechnung
               </h2>
               <p className="mt-2">
-                In der kostenlosen Basisversion (Free) stehen die
-                Stückkosten-Kalkulation, der client-seitige PDF-Export mit
-                dezenter Hinweiszeile sowie die lokale Speicherung von bis zu 3
-                eigenen Vorlagen zur Verfügung. Erweiterte Funktionen
-                (Pro-Tarif: eigenes Firmenlogo im PDF, unbegrenzte Vorlagen,
-                CSV-Export, PDF ohne Hinweiszeile) können künftig über ein
-                Monats-Abo (12 €/Monat) oder einen Einmal-Pass (39 €)
-                freigeschaltet werden.
+                In der kostenlosen Basisversion (<strong>Free</strong>) stehen
+                die vollständige Stückkosten- &amp; Margenkalkulation,
+                Staffelpreis-Vorschau, der client-seitige DIN-A4-PDF-Export mit
+                dezenter Fußzeile („Erstellt mit TARILOX Kalk“) sowie die lokale
+                Speicherung von bis zu 3 eigenen Vorlagen zur Verfügung.
+              </p>
+              <p className="mt-2">
+                Erweiterte Funktionen (eigenes Firmenlogo im PDF-Briefkopf,
+                unbegrenzte lokale Vorlagen, CSV-Export sowie PDF-Export ohne
+                Hinweiszeile) sind für die kostenpflichtigen Tarife{" "}
+                <strong>TARILOX Kalk Pro – 12 €/Monat</strong> und{" "}
+                <strong>TARILOX Kalk Einmal-Pass – 39 €</strong> vorgesehen.
+                Gemäß § 19 Abs. 1 UStG (Kleinunternehmerregelung) wird vom
+                Betreiber keine Umsatzsteuer ausgewiesen. Die künftige
+                Bestell- und Zahlungsabwicklung erfolgt über{" "}
+                <strong>Lemon Squeezy</strong> als Merchant of Record.
               </p>
             </section>
 
@@ -72,12 +83,13 @@ export default function AgbPage() {
                 § 3 Eigenverantwortung &amp; Steuer-/Rechtshinweis
               </h2>
               <p className="mt-2">
-                Die Anwendung ist ein Kalkulations- und Dokumenten-Hilfsmittel.
-                Sie ersetzt keine steuerliche, kaufmännische oder rechtliche
-                Beratung. Der Nutzer ist selbst verantwortlich für die Prüfung
-                aller berechneten Beträge, Steuersätze (einschließlich der
-                Voraussetzungen des § 19 UStG) sowie der Pflichtangaben auf
-                seinen Geschäftsangeboten.
+                TARILOX Kalk ist ein kaufmännisches Kalkulations- und
+                Dokumenten-Hilfsmittel. Die Anwendung ersetzt keine steuerliche,
+                betriebswirtschaftliche oder rechtliche Beratung. Der Nutzer ist
+                selbst verantwortlich für die Überprüfung aller berechneten
+                Preise, Steuersätze (einschließlich der Voraussetzungen des § 19
+                UStG) sowie der gesetzlichen Pflichtangaben auf seinen
+                Geschäftsangeboten.
               </p>
             </section>
 
@@ -86,11 +98,12 @@ export default function AgbPage() {
                 § 4 Lokale Datenhaltung &amp; Datensicherung
               </h2>
               <p className="mt-2">
-                Da Firmendaten und Vorlagen ausschließlich lokal im
-                <code>localStorage</code> des verwendeten Browsers gespeichert
-                werden, besteht kein serverseitiges Backup durch den Betreiber.
-                Beim Löschen von Browserdaten oder Gerätewechsel können lokal
-                gespeicherte Vorlagen verloren gehen.
+                Firmendaten, Kundendaten, Entwürfe und Vorlagen werden
+                ausschließlich lokal im <code>localStorage</code> des
+                verwendeten Browsers gespeichert. Es besteht kein serverseitiges
+                Backup durch den Betreiber. Beim Löschen von Browserdaten, bei
+                Nutzung privater Browser-Modi oder bei einem Gerätewechsel
+                können lokal gespeicherte Daten verloren gehen.
               </p>
             </section>
 
@@ -104,9 +117,9 @@ export default function AgbPage() {
                 Gesundheit. Bei leichter Fahrlässigkeit haftet der Betreiber nur
                 bei Verletzung wesentlicher Vertragspflichten (Kardinalpflichten)
                 und begrenzt auf den vertragstypischen, vorhersehbaren Schaden.
-                Für die kostenlose Nutzung ist die Haftung im gesetzlich
-                zulässigen Rahmen auf Vorsatz und grobe Fahrlässigkeit
-                beschränkt.
+                Für die unentgeltliche Nutzung (Free-Tarif) ist die Haftung im
+                gesetzlich zulässigen Rahmen auf Vorsatz und grobe
+                Fahrlässigkeit beschränkt.
               </p>
             </section>
 
@@ -116,8 +129,10 @@ export default function AgbPage() {
               </h2>
               <p className="mt-2">
                 Es gilt das Recht der Bundesrepublik Deutschland unter
-                Ausschluss des UN-Kaufrechts. Sofern der Nutzer Kaufmann ist,
-                ist Gerichtsstand der Sitz des Betreibers ([Ort]).
+                Ausschluss des UN-Kaufrechts. Sofern der Nutzer Kaufmann,
+                juristische Person des öffentlichen Rechts oder
+                öffentlich-rechtliches Sondervermögen ist, ist ausschließlicher
+                Gerichtsstand der Sitz des Betreibers (84562 Mettenheim).
               </p>
             </section>
           </div>

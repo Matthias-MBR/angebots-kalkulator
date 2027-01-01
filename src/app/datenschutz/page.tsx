@@ -5,9 +5,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Datenschutz | WerkKalk – Angebots- & Stückkosten-Kalkulator",
+  title: "Datenschutz | TARILOX Kalk – Angebots- & Stückkosten-Kalkulator",
   description:
-    "Datenschutzerklärung gemäß DSGVO mit Hinweis zur 100 % lokalen Verarbeitung im Browser.",
+    "Datenschutzerklärung gemäß DSGVO für TARILOX Kalk mit Hinweisen zur 100 % lokalen Browser-Verarbeitung, Vercel-Hosting, Feedback-Kanal und Lemon Squeezy.",
 };
 
 export default function DatenschutzPage() {
@@ -20,7 +20,7 @@ export default function DatenschutzPage() {
           className="mb-6 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Zurück zum Kalkulator</span>
+          <span>Zurück zu TARILOX Kalk</span>
         </Link>
 
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
@@ -30,25 +30,22 @@ export default function DatenschutzPage() {
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
             Datenschutzerklärung
           </h1>
-          <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
-            Hinweis: Strukturierte Muster-Vorlage mit Platzhaltern. Bitte vor
-            dem produktiven Einsatz mit Ihren konkreten Betreiber- und
-            Hosting-Angaben vervollständigen und rechtlich prüfen.
-          </p>
 
           <div className="mt-6 space-y-6 text-sm leading-relaxed text-slate-700">
             <section>
               <h2 className="text-base font-bold text-slate-900">
-                1. Datenschutz auf einen Blick (Local-First-Architektur)
+                1. Datenschutz auf einen Blick (100 % lokale Verarbeitung)
               </h2>
               <p className="mt-2">
-                Diese Web-Anwendung wurde nach dem Prinzip der Datensparsamkeit
-                entwickelt. Sämtliche Kalkulationen, Materialpreise,
-                Firmendaten, Kundendaten, Vorlagen sowie die Erstellung von
-                PDF-Angeboten und CSV-Exporten erfolgen{" "}
-                <strong>ausschließlich lokal in Ihrem Browser</strong>. Es
-                werden keine Kalkulations- oder Angebotsdaten an eigene Server
-                oder Dritte übertragen.
+                TARILOX Kalk wurde nach dem Prinzip der Datensparsamkeit
+                entwickelt. Sämtliche Stückkosten-Kalkulationen, Materialpreise,
+                Firmendaten, Kundendaten, Vorlagen sowie die Erzeugung von
+                DIN-A4-PDF-Angeboten und CSV-Exporten erfolgen{" "}
+                <strong>ausschließlich lokal in Ihrem Browser</strong>. Ihre
+                Kalkulations- und Angebotsdaten werden zu keinem Zeitpunkt an
+                Server von RELSSEORB oder Dritte übertragen. Auch die
+                verwendeten Schriftarten sind lokal in die Anwendung
+                eingebunden; es erfolgt kein Abruf externer Schriftarten-Server.
               </p>
             </section>
 
@@ -57,72 +54,114 @@ export default function DatenschutzPage() {
                 2. Verantwortliche Stelle
               </h2>
               <p className="mt-2">
-                [Vor- und Nachname / Firmenname]
+                Matthias Brößler – RELSSEORB (Marke: TARILOX)
                 <br />
-                [Straße und Hausnummer]
+                St.-Michael-Str. 3
                 <br />
-                [PLZ und Ort]
+                84562 Mettenheim
                 <br />
-                E-Mail: [datenschutz@ihre-domain.de]
+                Deutschland
+                <br />
+                E-Mail:{" "}
+                <a
+                  href="mailto:tarilox@relsseorb.de"
+                  className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900"
+                >
+                  tarilox@relsseorb.de
+                </a>
               </p>
             </section>
 
             <section>
               <h2 className="text-base font-bold text-slate-900">
-                3. Lokale Speicherung im Browser (localStorage)
+                3. Lokale Browser-Speicherung (localStorage)
               </h2>
               <p className="mt-2">
-                Um Ihre eingegebenen Firmendaten, den aktuellen Entwurf sowie
-                Ihre gespeicherten Vorlagen komfortabel für den nächsten Besuch
-                bereitzuhalten, nutzt die Anwendung den lokalen Speicher
-                (<code>localStorage</code>) Ihres Browsers. Diese Daten
+                Um Ihre Firmendaten, Kundendaten, den aktuellen
+                Kalkulations-Entwurf sowie Ihre gespeicherten Vorlagen dauerhaft
+                auf Ihrem Gerät bereitzuhalten, nutzt TARILOX Kalk den lokalen
+                Speicher (<code>localStorage</code>) Ihres Browsers. Diese Daten
                 verbleiben vollständig auf Ihrem Endgerät und können jederzeit
                 über die Browser-Einstellungen oder das Löschen der Vorlagen
                 entfernt werden. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG
-                (technisch erforderlich für die ausdrücklich gewünschte
+                (technisch erforderlich für die vom Nutzer gewünschte
                 Speicherfunktion).
               </p>
             </section>
 
             <section>
               <h2 className="text-base font-bold text-slate-900">
-                4. Hosting &amp; Server-Logfiles
+                4. Hosting über Vercel Inc.
               </h2>
               <p className="mt-2">
-                Diese Website wird über [Hosting-Anbieter, z. B. Vercel Inc.,
-                440 N Barranca Ave #4133, Covina, CA 91723, USA] ausgeliefert.
-                Beim Aufruf der Website erfasst der Hosting-Anbieter technisch
-                notwendige Zugriffsdaten (Server-Logfiles wie IP-Adresse,
-                Zeitpunkt des Abrufs, Browsertyp) auf Grundlage von Art. 6 Abs.
-                1 lit. f DSGVO zur Sicherstellung eines stabilen und sicheren
-                Betriebs.
+                Diese Web-Anwendung wird über <strong>Vercel Inc.</strong>, 440
+                N Barranca Ave #4133, Covina, CA 91723, USA, ausgeliefert. Beim
+                Aufruf der Website verarbeitet Vercel technisch notwendige
+                Verbindungsdaten (Server-Logfiles wie IP-Adresse, Zeitpunkt des
+                Abrufs, angeforderte URL, Browsertyp und Referrer) auf Grundlage
+                von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer
+                sicheren, schnellen und stabilen Bereitstellung der Anwendung).
+                Die Datenübermittlung in die USA erfolgt auf Basis des EU-US
+                Data Privacy Framework bzw. geeigneter Garantien nach Art. 46
+                DSGVO (Standardvertragsklauseln).
               </p>
             </section>
 
             <section>
               <h2 className="text-base font-bold text-slate-900">
-                5. Zahlungsabwicklung für zukünftige Pro-Tarife
+                5. Feedback- &amp; Fehlermeldungen
               </h2>
               <p className="mt-2">
-                Sofern künftig kostenpflichtige Pro-Tarife über einen externen
-                Merchant-of-Record-Zahlungsdienstleister (z. B. Lemon Squeezy
-                oder Paddle) angeboten werden, erfolgt die Zahlungsabwicklung
-                direkt über den jeweiligen Anbieter. Bis zur Aktivierung werden
-                keinerlei Zahlungsdaten erhoben.
+                Wenn Sie aktiv das Formular „Feedback / Fehler melden“ im Footer
+                nutzen, werden die von Ihnen eingegebenen Angaben (Kategorie,
+                Nachricht sowie optional Ihre E-Mail-Adresse) zusammen mit der
+                aufgerufenen Seiten-URL per verschlüsselter HTTPS-Verbindung an
+                unseren Automatisierungs-Endpunkt (n8n Cloud,
+                <code>relsseorb.app.n8n.cloud</code>) übermittelt. Die
+                Verarbeitung erfolgt ausschließlich zur Bearbeitung Ihres
+                Anliegens bzw. zur Fehlerbehebung auf Grundlage von Art. 6 Abs.
+                1 lit. b bzw. lit. f DSGVO. Ohne aktives Absenden des Formulars
+                findet keinerlei Übertragung statt.
               </p>
             </section>
 
             <section>
               <h2 className="text-base font-bold text-slate-900">
-                6. Ihre Rechte nach der DSGVO
+                6. Zahlungsabwicklung für Pro-Tarife (Lemon Squeezy)
               </h2>
               <p className="mt-2">
-                Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen
-                jederzeit das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung
-                (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der
-                Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20
-                DSGVO) sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde
-                (Art. 77 DSGVO).
+                Für kostenpflichtige Pro-Tarife (TARILOX Kalk Pro und TARILOX
+                Kalk Einmal-Pass) ist die Zahlungsabwicklung über{" "}
+                <strong>Lemon Squeezy</strong> (Lemon Squeezy LLC) als{" "}
+                <strong>Merchant of Record</strong> vorbereitet. Bei Buchung
+                eines Pro-Tarifs erfolgt die Abrechnung, Steuerabwicklung und
+                Zahlungsverarbeitung direkt über Lemon Squeezy auf Grundlage der
+                dortigen Datenschutzbestimmungen (Art. 6 Abs. 1 lit. b DSGVO).
+                TARILOX Kalk selbst speichert keine Kreditkarten- oder
+                Bankdaten der Käufer.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-base font-bold text-slate-900">
+                7. Ihre Rechte nach der DSGVO
+              </h2>
+              <p className="mt-2">
+                Sie haben im Rahmen der gesetzlichen Bestimmungen jederzeit das
+                Recht auf Auskunft über Ihre gespeicherten personenbezogenen
+                Daten (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung
+                (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO),
+                Datenübertragbarkeit (Art. 20 DSGVO), Widerspruch (Art. 21
+                DSGVO) sowie das Recht auf Beschwerde bei einer
+                Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO). Wenden Sie sich
+                hierzu jederzeit an{" "}
+                <a
+                  href="mailto:tarilox@relsseorb.de"
+                  className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900"
+                >
+                  tarilox@relsseorb.de
+                </a>
+                .
               </p>
             </section>
           </div>

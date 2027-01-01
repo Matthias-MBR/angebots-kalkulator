@@ -100,6 +100,18 @@ export function buildCalculationCsv(
   return `\uFEFF${body}`;
 }
 
+export function buildCalculationCsvFilename(projectName: string): string {
+  const slug = (projectName || "kalkulation")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/gi, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
+
+  return `TARILOX-Kalk_${slug || "kalkulation"}.csv`;
+}
+
 export function downloadCalculationCsv(
   input: CalculationInput,
   result: CalculationResult
@@ -107,15 +119,10 @@ export function downloadCalculationCsv(
   const csv = buildCalculationCsv(input, result);
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
-  const slug = (input.projectName || "kalkulation")
-    .toLowerCase()
-    .replace(/[^a-z0-9äöüß]+/gi, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 40);
 
   const link = document.createElement("a");
   link.href = url;
-  link.download = `Kalkulation_${slug || "export"}.csv`;
+  link.download = buildCalculationCsvFilename(input.projectName);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
