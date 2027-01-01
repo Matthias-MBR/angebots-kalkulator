@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Calculator,
   CheckCircle2,
@@ -8,6 +8,7 @@ import {
   FileText,
   FolderKanban,
   RotateCcw,
+  X,
 } from "lucide-react";
 import { calculateTieredPrices, calculateUnitCosts } from "@/lib/calculation";
 import { downloadCalculationCsv } from "@/lib/csvExport";
@@ -22,7 +23,13 @@ import {
   EXAMPLE_TEMPLATE_CRAFT,
   STATIC_DEFAULT_OFFER_METADATA,
 } from "@/lib/presets";
-import { FREE_TEMPLATE_LIMIT } from "@/lib/storage";
+import {
+  FREE_TEMPLATE_LIMIT,
+  mergeProLicense,
+  PRO_LICENSE_STORAGE_KEY,
+  type StoredProLicense,
+} from "@/lib/storage";
+import type { StripePlan } from "@/lib/stripe";
 import { useLocalStorageState } from "@/lib/useLocalStorageState";
 import type {
   CalculationInput,
@@ -73,15 +80,20 @@ function mergeTemplates(parsed: unknown, fallback: SavedTemplate[]): SavedTempla
   return Array.isArray(parsed) ? (parsed as SavedTemplate[]) : fallback;
 }
 
-function mergeBoolean(parsed: unknown, fallback: boolean): boolean {
-  return typeof parsed === "boolean" ? parsed : fallback;
-}
-
 function mergeOffer(parsed: unknown, fallback: OfferMetadata): OfferMetadata {
   if (parsed && typeof parsed === "object") {
     return { ...fallback, ...(parsed as Partial<OfferMetadata>) };
   }
   return fallback;
+}
+
+function cleanCheckoutParamsFromUrl(): void {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  url.searchParams.delete("checkout");
+  url.searchParams.delete("session_id");
+  const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+  window.history.replaceState({}, "", nextUrl);
 }
 
 export function CalculatorApp() {
@@ -107,10 +119,10 @@ export function CalculatorApp() {
     EMPTY_TEMPLATES,
     mergeTemplates
   );
-  const [isPro, setIsPro] = useLocalStorageState<boolean>(
-    "ak_pro_preview_enabled_v1",
-    false,
-    mergeBoolean
+  const [proLicense, setProLicense] = useLocalStorageState<StoredProLicense | null>(
+    PRO_LICENSE_STORAGE_KEY,
+    null,
+    mergeProLicense
   );
   const [offer, setOffer] = useLocalStorageState<OfferMetadata>(
     "ak_offer_metadata_v1",
@@ -119,18 +131,111 @@ export function CalculatorApp() {
     createDefaultOfferMetadata
   );
 
+  const isPro = Boolean(proLicense?.active);
+
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [checkoutBanner, setCheckoutBanner] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const handledCheckoutRef = useRef(false);
 
-  const showToast = (msg: string) => {
+  const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     toastTimerRef.current = setTimeout(() => {
       setToastMessage(null);
-    }, 3600);
-  };
+    }, 4200);
+  }, []);
+
+  useEffect(() => {
+    if (handledCheckoutRef.current || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const checkoutStatus = params.get("checkout");
+    const sessionId = params.get("session_id");
+
+    if (checkoutStatus === "cancel") {
+      handledCheckoutRef.current = true;
+      cleanCheckoutParamsFromUrl();
+      const timerId = window.setTimeout(() => {
+        showToast(
+          "Checkout abgebrochen – Sie können TARILOX Kalk weiterhin kostenlos nutzen."
+        );
+      }, 0);
+      return () => window.clearTimeout(timerId);
+    }
+
+    if (checkoutStatus === "success" && sessionId) {
+      handledCheckoutRef.current = true;
+      let cancelled = false;
+
+      void (async () => {
+        try {
+          const response = await fetch("/api/stripe/verify-session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sessionId }),
+          });
+          const data = (await response.json().catch(() => null)) as
+            | {
+                active: true;
+                plan: StripePlan;
+                email: string;
+                verifiedAt: string;
+              }
+            | {
+                active: false;
+                error?: string;
+                reason?: string;
+              }
+            | null;
+
+          if (cancelled) return;
+
+          if (response.ok && data && data.active) {
+            const license: StoredProLicense = {
+              active: true,
+              plan: data.plan,
+              email: data.email,
+              verifiedAt: data.verifiedAt,
+            };
+            setProLicense(license);
+            const planName =
+              license.plan === "lifetime"
+                ? "TARILOX Kalk Einmal-Pass"
+                : "TARILOX Kalk Pro";
+            const msg = `${planName} wurde erfolgreich freigeschaltet! Firmenlogo im PDF, CSV-Export, unbegrenzte Vorlagen und PDF ohne Hinweiszeile sind ab sofort aktiv.`;
+            setCheckoutBanner({ type: "success", message: msg });
+            showToast(`${planName} erfolgreich aktiviert.`);
+          } else {
+            setCheckoutBanner({
+              type: "error",
+              message:
+                (data && "error" in data && data.error) ||
+                "Ihre Zahlung konnte noch nicht bestätigt werden. Bitte öffnen Sie „Pro-Tarif“ und stellen Sie Pro per E-Mail wieder her.",
+            });
+          }
+        } catch {
+          if (!cancelled) {
+            setCheckoutBanner({
+              type: "error",
+              message:
+                "Die Zahlungsbestätigung konnte aktuell nicht abgerufen werden. Bitte nutzen Sie im Pro-Fenster die Wiederherstellung per E-Mail.",
+            });
+          }
+        } finally {
+          cleanCheckoutParamsFromUrl();
+        }
+      })();
+
+      return () => {
+        cancelled = true;
+      };
+    }
+  }, [setProLicense, showToast]);
 
   const result = useMemo(() => calculateUnitCosts(input), [input]);
   const tiers = useMemo(() => calculateTieredPrices(input), [input]);
@@ -204,14 +309,13 @@ export function CalculatorApp() {
     showToast("Vorlage gelöscht.");
   };
 
-  const handleToggleProPreview = (enabled: boolean) => {
-    setIsPro(enabled);
-    setUpgradeOpen(false);
-    showToast(
-      enabled
-        ? "Pro-Vorschau lokal aktiviert (Logo, CSV & unbegrenzte Vorlagen)."
-        : "Zurück in der Free-Ansicht."
-    );
+  const handleProActivated = (license: StoredProLicense) => {
+    setProLicense(license);
+    const planName =
+      license.plan === "lifetime"
+        ? "TARILOX Kalk Einmal-Pass"
+        : "TARILOX Kalk Pro";
+    showToast(`${planName} erfolgreich aktiviert.`);
   };
 
   return (
@@ -282,6 +386,36 @@ export function CalculatorApp() {
 
       {/* Main Workspace */}
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-5 pb-28 sm:px-6 lg:px-8 lg:pb-12">
+        {checkoutBanner ? (
+          <div
+            role={checkoutBanner.type === "error" ? "alert" : "status"}
+            className={`mb-5 flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-xs font-medium shadow-2xs ${
+              checkoutBanner.type === "success"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                : "border-amber-200 bg-amber-50 text-amber-900"
+            }`}
+          >
+            <div className="flex items-start gap-2.5">
+              <CheckCircle2
+                className={`mt-0.5 h-4 w-4 shrink-0 ${
+                  checkoutBanner.type === "success"
+                    ? "text-emerald-600"
+                    : "text-amber-600"
+                }`}
+                aria-hidden="true"
+              />
+              <span>{checkoutBanner.message}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setCheckoutBanner(null)}
+              aria-label="Hinweis schließen"
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-current opacity-70 hover:opacity-100 cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        ) : null}
         {/* Workspace Tabs */}
         <div
           role="tablist"
@@ -463,9 +597,9 @@ export function CalculatorApp() {
 
       <UpgradeModal
         open={upgradeOpen}
-        isPro={isPro}
+        proLicense={proLicense}
         onClose={() => setUpgradeOpen(false)}
-        onToggleProPreview={handleToggleProPreview}
+        onProActivated={handleProActivated}
       />
 
       <SiteFooter />

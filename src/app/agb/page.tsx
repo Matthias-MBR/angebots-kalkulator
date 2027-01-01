@@ -68,13 +68,20 @@ export default function AgbPage() {
               <p className="mt-2">
                 Erweiterte Funktionen (eigenes Firmenlogo im PDF-Briefkopf,
                 unbegrenzte lokale Vorlagen, CSV-Export sowie PDF-Export ohne
-                Hinweiszeile) sind für die kostenpflichtigen Tarife{" "}
+                Hinweiszeile) sind in den kostenpflichtigen Tarifen{" "}
                 <strong>TARILOX Kalk Pro – 12 €/Monat</strong> und{" "}
-                <strong>TARILOX Kalk Einmal-Pass – 39 €</strong> vorgesehen.
-                Gemäß § 19 Abs. 1 UStG (Kleinunternehmerregelung) wird vom
-                Betreiber keine Umsatzsteuer ausgewiesen. Die künftige
-                Bestell- und Zahlungsabwicklung erfolgt über{" "}
-                <strong>Lemon Squeezy</strong> als Merchant of Record.
+                <strong>TARILOX Kalk Einmal-Pass – 39 €</strong> enthalten. Die
+                Bestell- und Zahlungsabwicklung, Rechnungsstellung sowie die
+                Berechnung und der Ausweis der jeweiligen gesetzlichen
+                Umsatzsteuer erfolgen im Checkout direkt über{" "}
+                <strong>
+                  Stripe (Stripe Payments Europe, Ltd. / Stripe Managed Payments
+                  als Merchant of Record)
+                </strong>
+                . Die Freischaltung der Pro-Funktionen erfolgt automatisch nach
+                erfolgreicher Zahlungsprüfung direkt im Browser (
+                <code>localStorage</code>) und kann auf weiteren Geräten über
+                die Kauf-E-Mail wiederhergestellt werden.
               </p>
             </section>
 

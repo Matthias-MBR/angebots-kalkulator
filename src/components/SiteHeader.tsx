@@ -55,7 +55,7 @@ export function SiteHeader({
                 }`}
                 aria-hidden="true"
               />
-              <span>{isPro ? "Pro aktiv (Vorschau)" : "Pro-Tarif"}</span>
+              <span>{isPro ? "Pro aktiv" : "Pro-Tarif"}</span>
             </button>
           ) : (
             <Link

@@ -65,12 +65,20 @@ export default function ImpressumPage() {
 
             <section>
               <h2 className="text-base font-bold text-slate-900">
-                Steuerlicher Hinweis (Kleinunternehmerregelung)
+                Steuerlicher Hinweis &amp; Zahlungsabwicklung
               </h2>
               <p className="mt-2">
-                Als Kleinunternehmer im Sinne von § 19 Abs. 1 UStG wird keine
-                Umsatzsteuer berechnet und daher keine
-                Umsatzsteuer-Identifikationsnummer ausgewiesen.
+                Matthias Brößler – RELSSEORB ist Kleinunternehmer im Sinne von
+                § 19 Abs. 1 UStG; eine eigene Umsatzsteuer-Identifikationsnummer
+                liegt daher nicht vor. Für kostenpflichtige Pro-Tarife von
+                TARILOX Kalk erfolgen Verkauf, Abrechnung, Rechnungsstellung und
+                Ausweis der jeweiligen gesetzlichen Umsatzsteuer im Checkout
+                direkt über{" "}
+                <strong>
+                  Stripe (Stripe Payments Europe, Ltd. / Stripe Managed Payments
+                  als Merchant of Record)
+                </strong>
+                .
               </p>
             </section>
 

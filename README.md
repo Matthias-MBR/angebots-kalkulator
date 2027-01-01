@@ -23,7 +23,11 @@ Produktionsreife Next.js-Web-App (App Router, TypeScript, Tailwind CSS) als Teil
   - Dauerhafte lokale Speicherung eigener Firmendaten in `localStorage`
 - **Vorlagen & Free-vs.-Pro-Struktur**:
   - Speichern, Laden, Duplizieren & Löschen in `localStorage` inkl. 2 realistischer Praxis-Beispiele
-  - **Free** (bis 3 Vorlagen, PDF mit dezenter Fußzeile) vs. **TARILOX Kalk Pro – 12 €/Monat** oder **TARILOX Kalk Einmal-Pass – 39 €** (eigenes Firmenlogo im PDF, unbegrenzte Vorlagen, CSV-Export `TARILOX-Kalk_*.csv`, PDF ohne Hinweiszeile; Zahlungsabwicklung vorbereitet über Lemon Squeezy als Merchant of Record)
+  - **Free** (bis 3 Vorlagen, PDF mit dezenter Fußzeile) vs. **TARILOX Kalk Pro – 12 €/Monat** oder **TARILOX Kalk Einmal-Pass – 39 €** (eigenes Firmenlogo im PDF, unbegrenzte Vorlagen, CSV-Export `TARILOX-Kalk_*.csv`, PDF ohne Hinweiszeile; Zahlungsabwicklung über **Stripe (Stripe Payments Europe, Ltd. / Stripe Managed Payments als Merchant of Record)** inkl. automatischer Freischaltung und Geräte-Wiederherstellung per Kauf-E-Mail ohne eigene Datenbank)
+- **Stripe API-Routen (0 € Datenbankkosten)**:
+  - `POST /api/stripe/checkout` – erstellt eine Stripe Checkout Session (`monthly` oder `lifetime`) mit Stripe Managed Payments (inkl. Standard-Checkout-Fallback)
+  - `POST /api/stripe/verify-session` – verifiziert eine abgeschlossene Checkout Session direkt bei Stripe
+  - `POST /api/stripe/restore` – stellt ein aktives Abo oder den Einmal-Pass auf einem neuen Gerät über die Kauf-E-Mail wieder her
 - **Feedback-Brücke zu n8n**: Integriertes Modal „Feedback / Fehler melden“ im Footer mit Timeout-Fallback.
 - **Rechtstexte-Routen**: `/impressum`, `/datenschutz`, `/agb`
 
@@ -31,12 +35,17 @@ Produktionsreife Next.js-Web-App (App Router, TypeScript, Tailwind CSS) als Teil
 
 ```bash
 npm install
-npm test        # Vitest Unit-Tests für Kalkulation, Staffelpreise, § 19 UStG, PDF, CSV & Feedback
+npm test        # Vitest Unit-Tests für Kalkulation, Staffelpreise, § 19 UStG, PDF, CSV, Feedback & Stripe
 npm run lint    # ESLint Prüfung
 npm run build   # Produktions-Build (Vercel-kompatibel)
 npm run dev     # Lokaler Entwicklungsserver
 ```
 
-## Deployment auf Vercel
+## Deployment auf Vercel & Umgebungsvariablen
 
-Das Repository kann direkt ohne weitere Umgebungsvariablen in Vercel importiert werden (`Framework Preset: Next.js`, Build-Command `npm run build`).
+Das Repository wird als Next.js-Projekt auf Vercel deployed (`Framework Preset: Next.js`, Build-Command `npm run build`). Für die Stripe-Integration müssen folgende Umgebungsvariablen in Vercel (bzw. lokal in `.env.local`, niemals in Git committen) hinterlegt sein:
+
+- `STRIPE_SECRET_KEY`
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
+- `STRIPE_PRICE_MONTHLY`
+- `STRIPE_PRICE_LIFETIME`

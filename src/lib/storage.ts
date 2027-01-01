@@ -12,13 +12,43 @@ import {
 
 export const FREE_TEMPLATE_LIMIT = 3;
 
+export interface StoredProLicense {
+  active: boolean;
+  plan: "monthly" | "lifetime";
+  email: string;
+  verifiedAt: string;
+}
+
+export const PRO_LICENSE_STORAGE_KEY = "ak_pro_license_v1";
+
 const STORAGE_KEYS = {
   COMPANY: "ak_company_profile_v1",
   CUSTOMER: "ak_last_customer_v1",
   TEMPLATES: "ak_saved_templates_v1",
   DRAFT: "ak_active_calculation_v1",
-  PRO_PREVIEW: "ak_pro_preview_enabled_v1",
+  PRO_LICENSE: PRO_LICENSE_STORAGE_KEY,
 } as const;
+
+export function mergeProLicense(
+  parsed: unknown,
+  fallback: StoredProLicense | null
+): StoredProLicense | null {
+  if (!parsed || typeof parsed !== "object") return fallback;
+  const candidate = parsed as Partial<StoredProLicense>;
+  if (
+    candidate.active === true &&
+    (candidate.plan === "monthly" || candidate.plan === "lifetime") &&
+    typeof candidate.verifiedAt === "string"
+  ) {
+    return {
+      active: true,
+      plan: candidate.plan,
+      email: typeof candidate.email === "string" ? candidate.email : "",
+      verifiedAt: candidate.verifiedAt,
+    };
+  }
+  return fallback;
+}
 
 function isBrowser(): boolean {
   return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
@@ -108,15 +138,26 @@ export function saveActiveDraft(input: CalculationInput): void {
   }
 }
 
-export function loadProPreviewState(): boolean {
-  if (!isBrowser()) return false;
-  return window.localStorage.getItem(STORAGE_KEYS.PRO_PREVIEW) === "true";
+export function loadProLicense(): StoredProLicense | null {
+  if (!isBrowser()) return null;
+  const parsed = safeParse<unknown>(
+    window.localStorage.getItem(STORAGE_KEYS.PRO_LICENSE),
+    null
+  );
+  return mergeProLicense(parsed, null);
 }
 
-export function saveProPreviewState(enabled: boolean): void {
+export function saveProLicense(license: StoredProLicense | null): void {
   if (!isBrowser()) return;
   try {
-    window.localStorage.setItem(STORAGE_KEYS.PRO_PREVIEW, enabled ? "true" : "false");
+    if (!license) {
+      window.localStorage.removeItem(STORAGE_KEYS.PRO_LICENSE);
+    } else {
+      window.localStorage.setItem(
+        STORAGE_KEYS.PRO_LICENSE,
+        JSON.stringify(license)
+      );
+    }
   } catch {
     // Ignore storage quota errors gracefully
   }

@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 export const metadata: Metadata = {
   title: "Datenschutz | TARILOX Kalk – Angebots- & Stückkosten-Kalkulator",
   description:
-    "Datenschutzerklärung gemäß DSGVO für TARILOX Kalk mit Hinweisen zur 100 % lokalen Browser-Verarbeitung, Vercel-Hosting, Feedback-Kanal und Lemon Squeezy.",
+    "Datenschutzerklärung gemäß DSGVO für TARILOX Kalk mit Hinweisen zur 100 % lokalen Browser-Verarbeitung, Vercel-Hosting, Feedback-Kanal und Stripe.",
 };
 
 export default function DatenschutzPage() {
@@ -127,18 +127,26 @@ export default function DatenschutzPage() {
 
             <section>
               <h2 className="text-base font-bold text-slate-900">
-                6. Zahlungsabwicklung für Pro-Tarife (Lemon Squeezy)
+                6. Zahlungsabwicklung für Pro-Tarife (Stripe)
               </h2>
               <p className="mt-2">
                 Für kostenpflichtige Pro-Tarife (TARILOX Kalk Pro und TARILOX
-                Kalk Einmal-Pass) ist die Zahlungsabwicklung über{" "}
-                <strong>Lemon Squeezy</strong> (Lemon Squeezy LLC) als{" "}
-                <strong>Merchant of Record</strong> vorbereitet. Bei Buchung
-                eines Pro-Tarifs erfolgt die Abrechnung, Steuerabwicklung und
-                Zahlungsverarbeitung direkt über Lemon Squeezy auf Grundlage der
-                dortigen Datenschutzbestimmungen (Art. 6 Abs. 1 lit. b DSGVO).
-                TARILOX Kalk selbst speichert keine Kreditkarten- oder
-                Bankdaten der Käufer.
+                Kalk Einmal-Pass) erfolgt die Zahlungsabwicklung über{" "}
+                <strong>
+                  Stripe (Stripe Payments Europe, Ltd. / Stripe Managed Payments
+                  als Merchant of Record)
+                </strong>
+                . Bei Buchung eines Pro-Tarifs erfolgen Abrechnung,
+                Rechnungsstellung, Steuerabwicklung und Zahlungsverarbeitung
+                direkt über Stripe auf Grundlage der dortigen
+                Datenschutzbestimmungen (Art. 6 Abs. 1 lit. b DSGVO). Nach
+                erfolgreicher Zahlung oder bei Nutzung der Funktion „Pro per
+                E-Mail wiederherstellen“ prüft TARILOX Kalk den Kaufstatus
+                einmalig per serverseitiger API-Anfrage direkt bei Stripe und
+                speichert den Freischaltstatus anschließend ausschließlich lokal
+                im <code>localStorage</code> Ihres Browsers – ohne eigene
+                Kundendatenbank. TARILOX Kalk selbst speichert keine
+                Kreditkarten- oder Bankdaten der Käufer.
               </p>
             </section>
 
