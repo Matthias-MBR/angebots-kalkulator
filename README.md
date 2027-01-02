@@ -23,7 +23,7 @@ Produktionsreife Next.js-Web-App (App Router, TypeScript, Tailwind CSS) als Teil
   - Dauerhafte lokale Speicherung eigener Firmendaten in `localStorage`
 - **Vorlagen & Free-vs.-Pro-Struktur**:
   - Speichern, Laden, Duplizieren & Löschen in `localStorage` inkl. 2 realistischer Praxis-Beispiele
-  - **Free** (bis 3 Vorlagen, PDF mit dezenter Fußzeile) vs. **TARILOX Kalk Pro – 12 €/Monat** oder **TARILOX Kalk Einmal-Pass – 39 €** (eigenes Firmenlogo im PDF, unbegrenzte Vorlagen, CSV-Export `TARILOX-Kalk_*.csv`, PDF ohne Hinweiszeile; Zahlungsabwicklung über **Stripe (Stripe Payments Europe, Ltd. / Stripe Managed Payments als Merchant of Record)** inkl. automatischer Freischaltung und Geräte-Wiederherstellung per Kauf-E-Mail ohne eigene Datenbank)
+  - **Free** (bis 3 Vorlagen, PDF mit dezenter Fußzeile) vs. **TARILOX Kalk Pro – 12,00 € / Monat (inkl. MwSt.)** oder **TARILOX Kalk Einmal-Pass – 39,00 € einmalig (inkl. MwSt.)** (glatte Bruttopreise ohne Steueraufschlag im Checkout; eigenes Firmenlogo im PDF, unbegrenzte Vorlagen, CSV-Export `TARILOX-Kalk_*.csv`, PDF ohne Hinweiszeile; Zahlungsabwicklung über **Stripe (Stripe Payments Europe, Ltd. / Stripe Managed Payments als Merchant of Record)** inkl. automatischer Freischaltung und Geräte-Wiederherstellung per Kauf-E-Mail ohne eigene Datenbank)
 - **Stripe API-Routen (0 € Datenbankkosten)**:
   - `POST /api/stripe/checkout` – erstellt eine Stripe Checkout Session (`monthly` oder `lifetime`) mit Stripe Managed Payments (inkl. Standard-Checkout-Fallback)
   - `POST /api/stripe/verify-session` – verifiziert eine abgeschlossene Checkout Session direkt bei Stripe

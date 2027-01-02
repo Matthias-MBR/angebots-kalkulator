@@ -255,12 +255,12 @@ export function UpgradeModal({
                 Flexibel
               </p>
               <h3 className="mt-1 text-base font-bold text-slate-900">
-                TARILOX Kalk Pro – 12 €/Monat
+                TARILOX Kalk Pro
               </h3>
               <p className="mt-2 font-mono text-2xl font-bold text-slate-900 tabular-nums">
-                12 €{" "}
+                12,00 €{" "}
                 <span className="font-sans text-xs font-normal text-slate-500">
-                  / Monat
+                  / Monat (inkl. MwSt.)
                 </span>
               </p>
               <p className="mt-1 text-xs text-slate-600">
@@ -298,12 +298,12 @@ export function UpgradeModal({
                 Einmalzahlung
               </p>
               <h3 className="mt-1 text-base font-bold text-slate-900">
-                TARILOX Kalk Einmal-Pass – 39 €
+                TARILOX Kalk Einmal-Pass
               </h3>
               <p className="mt-2 font-mono text-2xl font-bold text-slate-900 tabular-nums">
-                39 €{" "}
+                39,00 €{" "}
                 <span className="font-sans text-xs font-normal text-slate-500">
-                  einmalig
+                  einmalig (inkl. MwSt.)
                 </span>
               </p>
               <p className="mt-1 text-xs text-slate-600">
@@ -344,8 +344,10 @@ export function UpgradeModal({
 
         {/* Tax & Merchant of Record Notice */}
         <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
-          Abrechnung, Rechnungsstellung und Ausweis der jeweiligen gesetzlichen
-          Umsatzsteuer erfolgen im Checkout direkt durch{" "}
+          Alle Preise sind Endpreise inkl. gesetzlicher MwSt. – im Checkout
+          kommen keine versteckten Steueraufschläge hinzu. Abrechnung,
+          Rechnungsstellung und Ausweis der jeweiligen gesetzlichen Umsatzsteuer
+          aus dem Endpreis erfolgen im Checkout direkt durch{" "}
           <strong className="font-semibold text-slate-700">
             Stripe (Stripe Payments Europe, Ltd. / Stripe Managed Payments als
             Merchant of Record)

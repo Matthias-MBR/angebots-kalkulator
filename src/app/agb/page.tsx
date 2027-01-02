@@ -69,11 +69,17 @@ export default function AgbPage() {
                 Erweiterte Funktionen (eigenes Firmenlogo im PDF-Briefkopf,
                 unbegrenzte lokale Vorlagen, CSV-Export sowie PDF-Export ohne
                 Hinweiszeile) sind in den kostenpflichtigen Tarifen{" "}
-                <strong>TARILOX Kalk Pro – 12 €/Monat</strong> und{" "}
-                <strong>TARILOX Kalk Einmal-Pass – 39 €</strong> enthalten. Die
-                Bestell- und Zahlungsabwicklung, Rechnungsstellung sowie die
-                Berechnung und der Ausweis der jeweiligen gesetzlichen
-                Umsatzsteuer erfolgen im Checkout direkt über{" "}
+                <strong>TARILOX Kalk Pro – 12,00 € / Monat (inkl. MwSt.)</strong>{" "}
+                und{" "}
+                <strong>
+                  TARILOX Kalk Einmal-Pass – 39,00 € einmalig (inkl. MwSt.)
+                </strong>{" "}
+                enthalten. Alle angegebenen Preise sind Endpreise inklusive der
+                jeweiligen gesetzlichen Umsatzsteuer – im Checkout kommen keine
+                versteckten Steueraufschläge hinzu. Die Bestell- und
+                Zahlungsabwicklung, Rechnungsstellung sowie der Ausweis der
+                jeweiligen gesetzlichen Umsatzsteuer aus dem Endpreis erfolgen
+                im Checkout direkt über{" "}
                 <strong>
                   Stripe (Stripe Payments Europe, Ltd. / Stripe Managed Payments
                   als Merchant of Record)
